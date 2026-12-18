@@ -1,0 +1,221 @@
+.Navbar{
+    background-color: #fafffb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    border-bottom: 1px solid rgb(50, 117, 83);
+    padding: 3px 40px ;
+}
+
+#nav-links {
+    list-style-type: none;
+    display: flex;
+    font-size: 20px;
+    
+    
+    
+}
+#nav-links a{ color: #578063; ;
+    text-decoration: none;
+    padding: 7px;
+    margin: 0 20px;
+    
+    
+    }
+   #nav-links a:hover{
+        background-color: #adceb6;
+    }
+    
+#main-fun {
+    position: relative;
+    box-sizing: border-box;
+    min-height: calc(100svh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Transparent Overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(243, 245, 233, 0.45);
+    z-index: 1;
+}
+
+/* Content */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    color: #263D2C;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #56645A;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 18px 35px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.identify-btn {
+    background-color: #477B55;
+    color: white;
+}
+
+.explore-btn {
+    background-color: rgba(243, 245, 233, 0.75);
+    color: #263D2C;
+    border: 1px solid #477B55;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    background-color: rgb(50, 117, 83);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+
+.login-container{
+    
+    display: flex;
+     min-height: 100vh;
+}
+.login-container aside{
+    width: 50%;
+    zoom: 1.2;
+    background-color: #DDE8D5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.login-container main{
+    zoom: 1.2;
+    size: 100px;
+    width: 50%;
+    background-color: #FDFCF8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+login-container input{
+    size: 300px;
+    max-width: 400px;
+}
+
+.login-container input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.login-container input[type="submit"] {
+    background-color: #477B55;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 7px 20px;
+}
+
+.library-header {
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #bcdfc5;
+}
+
+.search-box{
+    display: flex;
+    width: 60%;
+    align-items: center;
+    gap: 10px;
+}
+.search-box input {
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+aside {
+    width: 290px;
+    padding: 40px;
+    margin: 40px;
+    background-color: #F3F8F0;
+    border: 1px solid #DDEEDD;
+    border-radius: 12px;
+    height:430px;
+}
+aside select {
+    width: 250px;
+    padding: 4px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+.plant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.plant-card {
+    background-color: #FDFCF8;
+    border: 1px solid #DDEEDD;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.plant-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.library{
+    display: flex;
+    gap: 20px;
+}
