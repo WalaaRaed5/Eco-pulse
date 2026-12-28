@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eco puLse - Create Account</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style2.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="signup-page">
 
  
-  <header class="navbar">
-    <nav class="nav-links nav-left">
-      <a href="page1.html">Home</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="plants.html">Plants</a>
-    </nav>
+    <header class="Navbar">
+        
+        <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
+        
+        <nav id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="./identify.php">Identify</a></li>
+            <li><a href="./library.html">Plants</a></li>
+            <li><a href="./weather.php">Weather</a></li>
+        </nav>
 
-
-    <nav class="nav-links nav-right">
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+        <a href="./login2.php" class="nav-login">Login</a>
+    </header>
 
   <main class="auth-wrapper">
     <section class="welcome-box">
