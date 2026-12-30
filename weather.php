@@ -65,8 +65,19 @@ $plants = [
     "outside" => [["Aloe Vera", "aloe-vera.png"], ["Echeveria", "echeveria.png"], ["Spider Plant", "spider-plant.png"], ["Rubber Plant", "rubber-plant.png"]],
 ];
 
-include "header.php";
-?>
+
+require_once "session.php"; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Pulse</title>
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <?php include "header.php"; ?>
+
 <div class="banner">
     <div>
         <h1>Weather &amp; Climate Analysis</h1>
@@ -179,4 +190,6 @@ include "header.php";
     </div>
     <p class="small center">Weather values are sample data for demonstration.</p>
 </main>
-<?php include "footer.php"; ?>
+<footer>&copy; <?php echo date("Y"); ?> Eco Pulse. All rights reserved.</footer>
+</body>
+</html>

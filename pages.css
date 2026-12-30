@@ -1,11 +1,6 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: "Times New Roman", serif; background: #fff; color: #1f3327; }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 5%; }
-.logo { height: 48px; }
-nav { display: flex; flex-wrap: wrap; gap: 40px; }
-nav a { color: #477B55; text-decoration: none; font-size: 19px; padding: 6px 12px; border-radius: 8px; }
-nav a.active { background: #DDE8D5; }
-.login { border: 1px solid #477B55; color: #1F5132; background: #F3F8F0; padding: 8px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+
 .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #BCDFC5; padding: 26px 5%; }
 .banner h1 { font-size: 34px; margin-bottom: 8px; }
 main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }

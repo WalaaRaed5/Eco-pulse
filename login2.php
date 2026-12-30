@@ -33,19 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="Navbar">
-        
-        <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
-        
-        <nav id="nav-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="./identify.php">Identify</a></li>
-            <li><a href="./library.php">Plants</a></li>
-            <li><a href="./weather.php">Weather</a></li>
-        </nav>
-
-        <?php include "account.php"; ?>
-    </header>
+    <?php include "header.php"; ?>
 
 <div class="login-container">
     <main>

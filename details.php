@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eco Pulse | Plant Details</title>
-<link rel="stylesheet" href="style.css">
+
 <style>
 * {
     margin: 0;
@@ -178,19 +178,7 @@ footer {
 <body>
 
 
-    <header class="Navbar">
-        
-        <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
-        
-        <nav id="nav-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="./identify.php">Identify</a></li>
-            <li><a href="./library.php">Plants</a></li>
-            <li><a href="./weather.php">Weather</a></li>
-        </nav>
-
-        <?php include "account.php"; ?>
-    </header>
+    <?php include "header.php"; ?>
 
 <div class="container">
 

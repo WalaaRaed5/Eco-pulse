@@ -8,9 +8,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $file = $_FILES["photo"] ?? null;
 
     if (!$file || $file["error"] !== UPLOAD_ERR_OK) {
-        $error = "Please choose an image (max 2MB).";
-    } elseif ($file["size"] > 2 * 1024 * 1024) {
-        $error = "The image must be smaller than 2MB.";
+        $error = "Please choose an image (max 10MB).";
+    } elseif ($file["size"] > 10 * 1024 * 1024) {
+        $error = "The image must be smaller than 10MB.";
     } else {
         $info = getimagesize($file["tmp_name"]);
         if ($info === false || !in_array($info["mime"], ["image/jpeg", "image/png"])) {
@@ -21,8 +21,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-include "header.php";
-?>
+require_once "session.php"; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Pulse</title>
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <?php include "header.php"; ?>
+
 <div class="banner">
     <div>
         <h1>Identify Your Plant</h1>
@@ -78,4 +88,6 @@ include "header.php";
         <div class="card center"><span class="num">3</span><h3>Get the details</h3><p class="small">See the plant's name, info and how to care for it.</p></div>
     </div>
 </main>
-<?php include "footer.php"; ?>
+<footer>&copy; <?php echo date("Y"); ?> Eco Pulse. All rights reserved.</footer>
+</body>
+</html>
