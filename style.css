@@ -465,7 +465,7 @@ aside select {
 
 .tool-page {
     background: #fff;
-    color: #1f3327;  
+    color: #1f3327;  }
 .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #BCDFC5; padding: 26px 5%; }
 .banner h1 { font-size: 34px; margin-bottom: 8px; }
 main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
@@ -485,9 +485,9 @@ p { line-height: 1.5; }
 .two-cols { grid-template-columns: 1fr 1fr; }
 .drop { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; margin: 14px 0; padding: 28px 16px; background: #F3F8F0; border: 2px dashed #477B55; border-radius: 12px; cursor: pointer; }
 .drop input { width: 100%; max-width: 300px; margin-top: 10px; }
-.btn { width: 100%; padding: 13px 22px; border: 0; border-radius: 9px; background: #1F5132; color: #fff; font: bold 16px "Times New Roman", serif; cursor: pointer; }
-.upload:has(input:invalid) .btn { background: #a9ccb4; }
-.btn.outline { width: auto; background: #F3F8F0; color: #1f3327; border: 1px solid #477B55; }
+.tool-page .btn { width: 100%; padding: 13px 22px; border: 0; border-radius: 9px; background: #1F5132; color: #fff; font: bold 16px "Times New Roman", serif; cursor: pointer; }
+.tool-page .upload:has(input:invalid) .btn { background: #a9ccb4; }
+.tool-page .btn.outline { width: auto; background: #F3F8F0; color: #1f3327; border: 1px solid #477B55; }
 .tips { background: #F3F8F0; border-radius: 10px; padding: 14px; margin-top: 16px; }
 .tips ul { margin: 8px 0 0 20px; line-height: 1.8; }
 .result { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-height: 340px; }
@@ -526,4 +526,3 @@ td .bar { margin: 0; }
 .account { display: flex; align-items: center; gap: 10px; }
 
 
-}
