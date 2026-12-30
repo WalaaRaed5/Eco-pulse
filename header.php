@@ -1,10 +1,5 @@
 <?php require_once "session.php"; ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eco Pulse</title>
+
 <style>
 .Navbar{
     background-color: #fafffb;
@@ -13,7 +8,10 @@
     align-items: center;
     
     border-bottom: 1px solid rgb(50, 117, 83);
-    padding: 13px 40px;
+    margin: 0;
+    padding: 12px;
+
+
 }
 
 #nav-links {
@@ -53,9 +51,7 @@
 }
 </style>
 
-    
-</head>
-<body>
+
     <header class="Navbar">
         
         <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
