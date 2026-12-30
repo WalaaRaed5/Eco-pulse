@@ -38,9 +38,6 @@
 
     </section>
 
-    <footer>
-        <p>&copy; 2026 Eco Pulse. All rights reserved.</p>
-    </footer>
-    
+    <?php include "footer.php"; ?>
 </body>
 </html>

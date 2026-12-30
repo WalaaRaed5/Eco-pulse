@@ -64,5 +64,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <img class="login-aside-plant" src="./images/monstera.png" alt="Monstera plant">
     </aside>
 </div>
+<?php include "footer.php"; ?>
 </body>
 </html>

@@ -30,6 +30,7 @@ require_once "session.php"; ?>
     <title>Eco Pulse</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="tool-page">
     <?php include "header.php"; ?>
 
@@ -88,6 +89,6 @@ require_once "session.php"; ?>
         <div class="card center"><span class="num">3</span><h3>Get the details</h3><p class="small">See the plant's name, info and how to care for it.</p></div>
     </div>
 </main>
-<footer>&copy; <?php echo date("Y"); ?> Eco Pulse. All rights reserved.</footer>
+<?php include "footer.php"; ?>
 </body>
 </html>

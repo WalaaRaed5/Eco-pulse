@@ -1,4 +1,25 @@
-<?php require_once "session.php"; ?>
+<?php
+require_once "session.php";
+require_once "db.php";
+
+$search = trim($_GET["search"] ?? "");
+$like = "%" . $search . "%";
+$type = $_GET["plant-type"] ?? "";
+$care = $_GET["care-level"] ?? "";
+$sun = $_GET["sunlight"] ?? "";
+$water = $_GET["watering"] ?? "";
+
+$stmt = $conn->prepare("SELECT * FROM plants
+    WHERE name LIKE ?
+    AND (? = '' OR FIND_IN_SET(?, types))
+    AND (? = '' OR care_level = ?)
+    AND (? = '' OR sunlight = ?)
+    AND (? = '' OR watering = ?)
+    ORDER BY name");
+$stmt->bind_param("sssssssss", $like, $type, $type, $care, $care, $sun, $sun, $water, $water);
+$stmt->execute();
+$plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,15 +36,14 @@
         <div><h1 style="color: #1d2e22;">Explore Our Plant Library!</h1>
         <p>Discover different plants and learn how to care for them.</p>
         </div>
-        <div class="search-box">
-            <input type="text" placeholder="Search for a plant..." size="70px" >
-            <input type="submit" value="Search">
-            
-        </div>
+        <form class="search-box" method="get">
+            <input type="text" name="search" form="filters" size="70" placeholder="Search for a plant..." value="<?php echo htmlspecialchars($search); ?>">
+            <input type="submit" form="filters" value="Search">
+        </form>
     </div><hr>
     <div class="library" >
     <aside style="border: 1px solid #ccc; padding: 20px; margin: 20px;">
-        <form method="GET">
+        <form method="get" id="filters">
             <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; ">
             <h3>Filter by:</h3>
             <input type="reset" value="Clear Filters">
@@ -70,38 +90,17 @@
     </aside>
 
     <div class="plant-grid">
-
-    <div class="plant-card">
-        <img src="./images/Echeveria.png" >
-         <h3>Echeveria</h3>
-    <p>Succulent</p>
-    <a href="#">View Details</a>
-    </div>
-    <div class="plant-card">
-        <img src="./images/Golden-Pothos.png" >
-         <h3>Golden Pothos</h3>
-        <p>Indoor Plant</p>
-        <a href="#">View Details</a>
-    </div>
-    <div class="plant-card">
-        <img src="./images/Peace-Lily.png" height="200px">
-         <h3>Peace Lily</h3>
-        <p>Indoor · Flowering</p>
-        <a href="#">View Details</a>
-    </div>
-    <div class="plant-card">
-        <img src="./images/Snake-Plant.png" height="200px">
-        <h3>Snake Plant</h3>
-        <p>Indoor Plant</p>
-        <a href="./details.php">View Details</a>
-    </div>
-    <div class="plant-card">
-        <img src="./images/monstera.png" height="200px">
-        <h3>Monstera</h3>
-        <p>Indoor Plant</p>
-        <a href="#">View Details</a>
+    <?php if (!$plants): ?><p>No plants found.</p><?php endif; ?>
+    <?php foreach ($plants as $plant): ?>
+        <div class="plant-card">
+            <img src="images/<?php echo htmlspecialchars($plant["image"]); ?>" alt="<?php echo htmlspecialchars($plant["name"]); ?>">
+            <h3><?php echo htmlspecialchars($plant["name"]); ?></h3>
+            <p><?php echo htmlspecialchars(ucwords(str_replace(",", " · ", $plant["types"]))); ?></p>
+            <a href="details.php?id=<?php echo $plant["id"]; ?>">View Details</a>
+        </div>
+    <?php endforeach; ?>
     </div>
     </div>
-    </div>
+    <?php include "footer.php"; ?>
 </body>
 </html>

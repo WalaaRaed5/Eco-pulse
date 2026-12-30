@@ -190,6 +190,6 @@ require_once "session.php"; ?>
     </div>
     <p class="small center">Weather values are sample data for demonstration.</p>
 </main>
-<footer>&copy; <?php echo date("Y"); ?> Eco Pulse. All rights reserved.</footer>
+<?php include "footer.php"; ?>
 </body>
 </html>

@@ -1,4 +1,18 @@
-<?php require_once "session.php"; ?>
+<?php
+require_once "session.php";
+require_once "db.php";
+
+$id = (int) ($_GET["id"] ?? 0);
+$stmt = $conn->prepare("SELECT * FROM plants WHERE id = ?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$plant = $stmt->get_result()->fetch_assoc();
+
+if (!$plant) {
+    header("Location: library.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,13 +156,6 @@ h2 {
     color: #69766c;
 }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #819080;
-}
-
-
 @media(max-width: 750px) {
     .plant-section {
         flex-direction: column;
@@ -178,7 +185,7 @@ footer {
 <body>
 
 
-    <?php include "header.php"; ?>
+<?php include "header.php"; ?>
 
 <div class="container">
 
@@ -188,27 +195,21 @@ footer {
 
     <section class="plant-section">
 
-        <img
-        class="plant-image"
-        src="https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=800"
-        alt="Snake Plant">
+        <img class="plant-image" style="object-fit: contain;"
+        src="images/<?php echo htmlspecialchars($plant["image"]); ?>"
+        alt="<?php echo htmlspecialchars($plant["name"]); ?>">
 
         <div class="plant-info">
 
-            <span class="tag">Indoor Plant</span>
+            <span class="tag"><?php echo htmlspecialchars(ucwords(str_replace(",", " · ", $plant["types"]))); ?></span>
 
-            <h1>Snake Plant</h1>
+            <h1><?php echo htmlspecialchars($plant["name"]); ?></h1>
 
             <p class="scientific">
-                Sansevieria Trifasciata
+                <?php echo htmlspecialchars($plant["scientific_name"]); ?>
             </p>
 
-            <p class="description">
-                The Snake Plant is a popular indoor plant known
-                for its beautiful upright leaves and easy care.
-                It is a great choice for beginners and can adapt
-                to different indoor environments.
-            </p>
+            <p class="description"><?php echo htmlspecialchars($plant["description"] ?? ""); ?></p>
 
             <h2>Plant Information</h2>
 
@@ -216,22 +217,22 @@ footer {
 
                 <div class="detail-card">
                     <h3>☀ Sunlight</h3>
-                    <p>Indirect Light</p>
+                    <p><?php echo htmlspecialchars($plant["sunlight"]); ?></p>
                 </div>
 
                 <div class="detail-card">
                     <h3>💧 Water</h3>
-                    <p>Low Water</p>
+                    <p><?php echo htmlspecialchars(ucfirst($plant["watering"])); ?> Water</p>
                 </div>
 
                 <div class="detail-card">
                     <h3>🌡 Temperature</h3>
-                    <p>15 - 30°C</p>
+                    <p><?php echo htmlspecialchars($plant["temperature"]); ?></p>
                 </div>
 
                 <div class="detail-card">
                     <h3>🌱 Difficulty</h3>
-                    <p>Easy</p>
+                    <p><?php echo htmlspecialchars(ucfirst($plant["care_level"])); ?></p>
                 </div>
 
             </div>
@@ -292,9 +293,7 @@ footer {
 
 </div>
 
-<footer>
-    © 2026 Green Breath | Bring Nature Into Your Life 🌿
-</footer>
+<?php include "footer.php"; ?>
 
 </body>
 </html>
