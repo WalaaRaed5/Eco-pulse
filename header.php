@@ -1,6 +1,16 @@
 <?php require_once "session.php"; ?>
 
 <style>
+
+body {
+    margin: 0;
+}
+.account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .Navbar{
     background-color: #fafffb;
     display: flex;
@@ -10,6 +20,7 @@
     border-bottom: 1px solid rgb(50, 117, 83);
     margin: 0;
     padding: 12px;
+    font-family: "Times New Roman", serif;
 
 
 }
