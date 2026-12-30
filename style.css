@@ -488,3 +488,17 @@ aside select {
     text-align: center;
   }
 }
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-wrapper .fa-brands {
+  font-family: "Font Awesome 6 Brands";
+}
+
+.auth-wrapper .divider {
+  color: #8c9a91;
+}

@@ -64,3 +64,4 @@ footer { background: #327553; color: #fff; text-align: center; padding: 28px; ma
     .two, .two.wide, .score-row, .three, .four { grid-template-columns: 1fr; }
     nav { gap: 8px; }
 }
+.account { display: flex; align-items: center; gap: 10px; }

@@ -173,7 +173,7 @@ include "header.php";
                     <div class="plant big">🪴</div>
                 <?php endif; ?>
                 <h3><?php echo $name; ?></h3>
-                <a class="link" href="details.html">View Details</a>
+                <a class="link" href="details.php">View Details</a>
             </div>
         <?php endforeach; ?>
     </div>

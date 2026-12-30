@@ -1,3 +1,4 @@
+<?php require_once "session.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,12 +9,12 @@
 </head>
 <body>
 <header>
-    <a href="index.html"><img class="logo" src="images/eco-pulse-logo-hq.png" alt="Eco Pulse"></a>
+    <a href="index.php"><img class="logo" src="images/eco-pulse-logo-hq.png" alt="Eco Pulse"></a>
     <nav>
-        <a href="index.html">Home</a>
+        <a href="index.php">Home</a>
         <a href="identify.php" <?php if ($page === "identify") echo 'class="active"'; ?>>Identify</a>
-        <a href="library.html">Plants</a>
+        <a href="library.php">Plants</a>
         <a href="weather.php" <?php if ($page === "weather") echo 'class="active"'; ?>>Weather</a>
     </nav>
-    <a class="login" href="login2.php">Login</a>
+    <?php include "account.php"; ?>
 </header>

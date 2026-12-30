@@ -1,3 +1,4 @@
+<?php require_once "session.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,13 +14,13 @@
         <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
         
         <nav id="nav-links">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="./identify.php">Identify</a></li>
-            <li><a href="./library.html">Plants</a></li>
+            <li><a href="./library.php">Plants</a></li>
             <li><a href="./weather.php">Weather</a></li>
         </nav>
 
-        <a href="./login2.php" class="nav-login">Login</a>
+        <?php include "account.php"; ?>
     </header>
 
     <div class="library-header">
@@ -104,7 +105,7 @@
         <img src="./images/Snake-Plant.png" height="200px">
         <h3>Snake Plant</h3>
         <p>Indoor Plant</p>
-        <a href="./details.html">View Details</a>
+        <a href="./details.php">View Details</a>
     </div>
     <div class="plant-card">
         <img src="./images/monstera.png" height="200px">

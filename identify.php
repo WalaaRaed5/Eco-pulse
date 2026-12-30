@@ -62,7 +62,7 @@ include "header.php";
                 <h2>Snake Plant</h2>
                 <p class="small"><em>Demo result, not a real identification.</em></p>
                 <p>Indirect light. Water only when the soil is dry. Easy care.</p>
-                <a class="link" href="details.html">View Details</a>
+                <a class="link" href="details.php">View Details</a>
             <?php else: ?>
                 <span class="big">🌱</span>
                 <b>Your result will appear here</b>

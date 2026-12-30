@@ -1,3 +1,4 @@
+<?php require_once "session.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -182,18 +183,18 @@ footer {
         <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
         
         <nav id="nav-links">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="./identify.php">Identify</a></li>
-            <li><a href="./library.html">Plants</a></li>
+            <li><a href="./library.php">Plants</a></li>
             <li><a href="./weather.php">Weather</a></li>
         </nav>
 
-        <a href="./login2.php" class="nav-login">Login</a>
+        <?php include "account.php"; ?>
     </header>
 
 <div class="container">
 
-    <a href="./library.html" class="back">
+    <a href="./library.php" class="back">
         ← Back to Plant Library
     </a>
 

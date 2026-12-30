@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once "session.php";
 $error = "";
 $email = "";
 
@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         session_regenerate_id(true);
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["user_name"] = $user["name"];
-        header("Location: index.html");
+        header("Location: index.php");
         exit;
     }
 
@@ -38,13 +38,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <img src="./images/eco-pulse-logo-hq.png" height="40px" alt="Logo">
         
         <nav id="nav-links">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="./identify.php">Identify</a></li>
-            <li><a href="./library.html">Plants</a></li>
+            <li><a href="./library.php">Plants</a></li>
             <li><a href="./weather.php">Weather</a></li>
         </nav>
 
-        <a href="./login2.php" class="nav-login">Login</a>
+        <?php include "account.php"; ?>
     </header>
 
 <div class="login-container">
