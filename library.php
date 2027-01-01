@@ -27,6 +27,9 @@ $plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        label { font-size: 20px; }
+    </style>
 </head>
 <body>
     
@@ -45,13 +48,13 @@ $plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     <aside style="border: 1px solid #ccc; padding: 20px; margin: 20px;">
         <form method="get" id="filters">
             <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; ">
-            <h3>Filter by:</h3>
+            <h3 style="font-size: 20px;">Filter by:</h3>
             <input type="reset" value="Clear Filters">
         </div>
             <br><br>
             <label for="plant-type">Plant Type:</label><br>
             <select id="plant-type" name="plant-type">
-                <option value="">--Select--</option>
+                <option value=""></option>
                 <option value="indoor">Indoor</option>
                 <option value="outdoor">Outdoor</option>
                 <option value="succulent">Succulent</option>
@@ -61,7 +64,7 @@ $plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
             <label for="care-level">Care Level:</label><br>
             <select id="care-level" name="care-level">
-                <option value="">--Select--</option>
+                <option value=""></option>
                 <option value="easy">Easy</option>
                 <option value="moderate">Moderate</option>
                 <option value="difficult">Difficult</option>
@@ -69,7 +72,7 @@ $plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
             <label for="sunlight">Sunlight Requirements:</label><br>
             <select id="sunlight" name="sunlight">
-                <option value="">--Select--</option>
+                <option value=""></option>
                 <option value="Low Light">Low Light</option>
                 <option value="Indirect Light">Indirect Light</option>
                 <option value="Direct Sunlight">Direct Sunlight</option>
@@ -77,7 +80,7 @@ $plants = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
             <label for="watering">Water Requirements:</label><br>
             <select id="watering" name="watering">
-                <option value="">--Select--</option>
+                <option value=""></option>
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
                 <option value="high">High</option>

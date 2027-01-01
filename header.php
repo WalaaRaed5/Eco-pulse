@@ -19,30 +19,26 @@ body {
     
     border-bottom: 1px solid rgb(50, 117, 83);
     margin: 0;
-    padding: 12px;
+    padding: 16px;
     font-family: "Times New Roman", serif;
-
-
 }
 
 #nav-links {
     list-style-type: none;
     display: flex;
     font-size: 20px;
-    
-    
-    
 }
+
 #nav-links a{ color: #578063; ;
     text-decoration: none;
     padding: 7px;
     margin: 0 20px;
     
     
-    }
-   #nav-links a:hover{
-        background-color: #adceb6;
-    }
+}
+#nav-links a:hover{
+    background-color: #adceb6;
+}
     
 .nav-login {
     margin: 0 20px;
